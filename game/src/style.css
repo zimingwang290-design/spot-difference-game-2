@@ -1,0 +1,147 @@
+/* Snowglobe Market — cozy winter-night theme, no external assets. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #f4f7ff;
+  --muted: #a9b8dd;
+  --panel: #16224a;
+  --panel-edge: #2c3d78;
+  --accent: #ffb84d;
+  --accent-2: #5fd4c4;
+  --danger: #ff6b7a;
+}
+
+body {
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  background:
+    radial-gradient(1100px 520px at 18% -8%, #2a3f86 0%, transparent 60%),
+    radial-gradient(900px 480px at 88% -4%, #4a2a6e 0%, transparent 55%),
+    linear-gradient(180deg, #0b1330 0%, #101c44 55%, #0a1128 100%);
+  color: var(--ink);
+  min-height: 100vh;
+  padding: 18px 22px 22px;
+}
+
+#app { max-width: 1360px; margin: 0 auto; }
+
+/* ---------- header ---------- */
+#topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 18px; flex-wrap: wrap; margin-bottom: 12px;
+}
+#brand { display: flex; align-items: center; gap: 14px; }
+#logo {
+  width: 56px; height: 56px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 30px; color: #fff;
+  background: radial-gradient(circle at 32% 28%, #bfe3ff, #4a7fd6 58%, #274b96);
+  box-shadow: 0 6px 18px rgba(60, 120, 255, .45), inset 0 -8px 14px rgba(10, 30, 90, .5);
+}
+#brand h1 { font-size: 30px; letter-spacing: .4px; }
+#tagline { color: var(--muted); font-size: 14px; margin-top: 2px; }
+
+#hud { display: flex; gap: 10px; }
+.hud-box {
+  background: rgba(22, 34, 74, .82);
+  border: 1px solid var(--panel-edge);
+  border-radius: 14px; padding: 8px 16px; min-width: 118px;
+  display: flex; flex-direction: column; align-items: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
+}
+.hud-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.6px; color: var(--muted); }
+.hud-value { font-size: 26px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.hud-sub { font-size: 12px; color: var(--accent-2); }
+#counter-box .hud-value { color: var(--accent); }
+#timer.low { color: var(--danger); animation: pulse 1s infinite; }
+@keyframes pulse { 50% { opacity: .45; } }
+
+/* ---------- scene bar ---------- */
+#scene-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.scene-chip {
+  border: 1px solid var(--panel-edge); background: rgba(22, 34, 74, .7);
+  color: var(--muted); border-radius: 999px; padding: 7px 14px;
+  font-size: 13.5px; cursor: pointer; transition: all .15s;
+}
+.scene-chip:hover { color: var(--ink); border-color: var(--accent-2); }
+.scene-chip.active { background: var(--accent); color: #3a2403; border-color: var(--accent); font-weight: 700; }
+.scene-chip.done { color: var(--accent-2); border-color: var(--accent-2); }
+.scene-chip.done.active { background: var(--accent-2); color: #06302a; }
+
+/* ---------- stage ---------- */
+#stage { position: relative; display: flex; gap: 18px; justify-content: center; }
+.panel { flex: 1 1 0; max-width: 660px; }
+.panel figcaption {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 8px;
+}
+.panel-tag {
+  font-size: 11px; font-weight: 800; letter-spacing: 1.8px;
+  padding: 4px 10px; border-radius: 6px;
+}
+.tag-a { background: #274b96; color: #cfe4ff; }
+.tag-b { background: #7a3b12; color: #ffd9ae; }
+.panel-name { font-size: 15px; color: var(--muted); }
+.canvas-wrap {
+  position: relative; border-radius: 16px; overflow: hidden;
+  border: 2px solid var(--panel-edge);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .5);
+  background: #0e1838;
+}
+canvas { display: block; width: 100%; height: auto; cursor: crosshair; }
+.canvas-wrap.shake { animation: shake .32s; }
+@keyframes shake {
+  20% { transform: translateX(-6px); } 45% { transform: translateX(5px); }
+  70% { transform: translateX(-3px); } 90% { transform: translateX(2px); }
+}
+.flash {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 90, 110, .28), transparent 65%);
+}
+.flash.on { animation: flash .35s; }
+@keyframes flash { 30% { opacity: 1; } }
+
+/* ---------- overlay ---------- */
+#overlay {
+  position: absolute; inset: 0; z-index: 5;
+  display: grid; place-items: center;
+  background: rgba(6, 10, 30, .55); backdrop-filter: blur(2px);
+  border-radius: 16px;
+}
+#overlay[hidden] { display: none; }
+#overlay-card {
+  background: linear-gradient(180deg, #1d2c5e, #14204a);
+  border: 1px solid var(--panel-edge); border-radius: 20px;
+  padding: 30px 44px; text-align: center;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, .6);
+}
+#overlay-emoji { font-size: 54px; }
+#overlay-title { font-size: 28px; margin: 8px 0 6px; }
+#overlay-text { color: var(--muted); font-size: 15px; margin-bottom: 18px; line-height: 1.55; }
+
+/* ---------- footer ---------- */
+#controls { margin-top: 16px; text-align: center; }
+#progress-wrap {
+  height: 10px; border-radius: 999px; background: rgba(255, 255, 255, .09);
+  overflow: hidden; margin-bottom: 12px;
+}
+#progress {
+  height: 100%; width: 0%; border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+  transition: width .35s ease;
+}
+#message { font-size: 16px; min-height: 24px; color: var(--ink); }
+#message.good { color: var(--accent-2); }
+#message.bad { color: var(--danger); }
+#buttons { display: flex; gap: 10px; justify-content: center; margin: 12px 0 8px; }
+button {
+  font: inherit; font-size: 14.5px; font-weight: 600;
+  color: var(--ink); background: rgba(34, 50, 102, .9);
+  border: 1px solid var(--panel-edge); border-radius: 999px;
+  padding: 9px 20px; cursor: pointer; transition: all .15s;
+}
+button:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
+button:disabled { opacity: .45; cursor: default; }
+#overlay-btn { background: var(--accent); color: #3a2403; border-color: var(--accent); font-size: 16px; padding: 11px 28px; }
+#keys { color: var(--muted); font-size: 12.5px; }
+kbd {
+  background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .22);
+  border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font-family: inherit;
+}
