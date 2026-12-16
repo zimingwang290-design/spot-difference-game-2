@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snowglobe Market — Spot the Difference</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="logo" aria-hidden="true">❄</div>
+      <div>
+        <h1>Snowglobe Market</h1>
+        <p id="tagline">Six snowy stalls, two pictures each — spot what changed.</p>
+      </div>
+    </div>
+    <div id="hud">
+      <div class="hud-box" id="counter-box">
+        <span class="hud-label">Found</span>
+        <span class="hud-value" id="counter">0 / 8</span>
+        <span class="hud-sub" id="hiding">8 still hiding</span>
+      </div>
+      <div class="hud-box">
+        <span class="hud-label">Time</span>
+        <span class="hud-value" id="timer">3:00</span>
+        <span class="hud-sub" id="mistakes">0 mistakes</span>
+      </div>
+      <div class="hud-box">
+        <span class="hud-label">Score</span>
+        <span class="hud-value" id="score">0</span>
+        <span class="hud-sub" id="combo">combo ×1</span>
+      </div>
+    </div>
+  </header>
+
+  <nav id="scene-bar" aria-label="Scenes"></nav>
+
+  <main id="stage">
+    <figure class="panel">
+      <figcaption><span class="panel-tag tag-a">ORIGINAL</span><span class="panel-name" id="name-a"></span></figcaption>
+      <div class="canvas-wrap">
+        <canvas id="canvas-a" width="640" height="480"></canvas>
+        <div class="flash" id="flash-a"></div>
+      </div>
+    </figure>
+    <figure class="panel">
+      <figcaption><span class="panel-tag tag-b">TWIN</span><span class="panel-name" id="name-b"></span></figcaption>
+      <div class="canvas-wrap">
+        <canvas id="canvas-b" width="640" height="480"></canvas>
+        <div class="flash" id="flash-b"></div>
+      </div>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <div id="overlay-emoji">🏆</div>
+        <h2 id="overlay-title">Scene complete!</h2>
+        <p id="overlay-text"></p>
+        <button id="overlay-btn" type="button">Next scene →</button>
+      </div>
+    </div>
+  </main>
+
+  <footer id="controls">
+    <div id="progress-wrap" aria-hidden="true"><div id="progress"></div></div>
+    <p id="message" role="status">Click a difference in either picture.</p>
+    <div id="buttons">
+      <button id="hint-btn" type="button">💡 Hint (<span id="hints-left">3</span>)</button>
+      <button id="restart-btn" type="button">↺ Restart scene</button>
+      <button id="sound-btn" type="button">🔊 Sound on</button>
+    </div>
+    <p id="keys">Keys: <kbd>1</kbd>–<kbd>6</kbd> scene · <kbd>H</kbd> hint · <kbd>R</kbd> restart</p>
+  </footer>
+</div>
+<script src="src/scenes.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
